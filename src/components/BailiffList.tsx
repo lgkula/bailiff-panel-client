@@ -12,6 +12,12 @@ const statusLabels: Record<Bailiff['status'], string> = {
   inactive: 'Nieaktywny',
 };
 
+const statusShortLabels: Record<Bailiff['status'], string> = {
+  active: 'A',
+  suspended: 'Z',
+  inactive: 'N',
+};
+
 export function BailiffList({ bailiffs, selectedId, onSelect }: BailiffListProps) {
   if (bailiffs.length === 0) {
     return <p className="empty-state">Brak komorników dla podanych kryteriów.</p>;
@@ -20,6 +26,12 @@ export function BailiffList({ bailiffs, selectedId, onSelect }: BailiffListProps
   return (
     <div className="table-wrap">
       <table>
+        <colgroup>
+          <col className="name-column" />
+          <col className="court-column" />
+          <col className="contact-column" />
+          <col className="status-column" />
+        </colgroup>
         <caption>Lista komorników</caption>
         <thead>
           <tr>
@@ -44,11 +56,17 @@ export function BailiffList({ bailiffs, selectedId, onSelect }: BailiffListProps
               </td>
               <td>{bailiff.courtName}</td>
               <td>
-                <span>{bailiff.email}</span>
+                <span className="contact-text">{bailiff.email}</span>
                 <span className="muted">{bailiff.phone}</span>
               </td>
               <td>
-                <span className={`status status-${bailiff.status}`}>{statusLabels[bailiff.status]}</span>
+                <span
+                  className={`status status-${bailiff.status}`}
+                  title={statusLabels[bailiff.status]}
+                  aria-label={statusLabels[bailiff.status]}
+                >
+                  {statusShortLabels[bailiff.status]}
+                </span>
               </td>
             </tr>
           ))}

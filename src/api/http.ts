@@ -1,6 +1,6 @@
 import { ApiError, type ApiErrorBody } from '../types/api';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080';
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080';
 
 export async function requestJson<T>(path: string, options: RequestInit = {}, timeoutMs = 7000): Promise<T> {
   const controller = new AbortController();
@@ -22,7 +22,7 @@ export async function requestJson<T>(path: string, options: RequestInit = {}, ti
     if (!response.ok) {
       const apiError = body as ApiErrorBody;
       throw new ApiError(
-        apiError.error?.message ?? 'Request failed.',
+        apiError.error?.message ?? apiError.message ?? 'Request failed.',
         response.status,
         apiError.error?.code,
         apiError.error?.fields,

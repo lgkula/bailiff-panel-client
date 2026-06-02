@@ -75,7 +75,6 @@ export default function App() {
           <p className="eyebrow">Rekrutacja QA / Test Automation</p>
           <h1>Panel komornika</h1>
         </div>
-        <span className="api-pill">REST API</span>
       </header>
 
       {alert ? <Alert type={alert.type} message={alert.message} /> : null}

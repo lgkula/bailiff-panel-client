@@ -82,7 +82,7 @@ export function BailiffForm({ selectedBailiff, apiFieldErrors, isSubmitting, onS
             <option value="suspended">Zawieszony</option>
             <option value="inactive">Nieaktywny</option>
           </select>
-          {errors.status ? <strong className="field-error">{errors.status}</strong> : null}
+          <strong className="field-error">{errors.status ?? ''}</strong>
         </label>
       </div>
 
@@ -107,7 +107,7 @@ function Field<K extends keyof BailiffInput>({ label, name, type = 'text', value
     <label className="field">
       <span>{label}</span>
       <input type={type} name={name} value={String(value)} onChange={(event) => onChange(name, event.target.value as BailiffInput[K])} />
-      {error ? <strong className="field-error">{error}</strong> : null}
+      <strong className="field-error">{error ?? ''}</strong>
     </label>
   );
 }

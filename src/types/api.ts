@@ -1,7 +1,8 @@
 import type { Bailiff } from './bailiff';
 
 export interface ApiErrorBody {
-  error: {
+  message?: string;
+  error?: {
     code: string;
     message: string;
     fields?: Record<string, string>;
@@ -20,11 +21,14 @@ export interface ApiItemResponse {
   data: Bailiff;
 }
 
-export interface RandomErrorResponse {
-  data: {
-    status: string;
-    message: string;
-  };
+export interface PullPublicDataRequest {
+  dateFrom: string;
+  dateTo: string;
+}
+
+export interface PullPublicDataResponse {
+  status: number;
+  message: string;
 }
 
 export class ApiError extends Error {
